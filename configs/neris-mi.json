@@ -1,0 +1,17 @@
+{
+  "portalUrl": "https://haps.maps.arcgis.com",
+  "clientId": "GMg3zFye8cjgn4Cc",
+  "title": "Michigan NERIS AI Explorer",
+  "webMapId": "9dbba1556cb049d29fe4a088a122b184",
+  "heading": "Michigan NERIS Assistant",
+  "description": "Explore approved Michigan fire service incident data using natural language.",
+  "entryMessage": "Ask about incident categories, dates, responding departments or locations. Distinguish incident records from unit responses and incident types. Verify AI answers against source data.",
+  "subtitle": "Michigan NERIS \u00b7 AI beta \u00b7 Verify results",
+  "prompts": [
+    "How many incident records are in this map?",
+    "What are the most common incident categories?",
+    "Summarize incidents by fire department.",
+    "Show fire incidents on the map.",
+    "Compare incident counts by month."
+  ]
+}

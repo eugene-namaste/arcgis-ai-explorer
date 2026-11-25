@@ -1,0 +1,17 @@
+{
+  "portalUrl": "https://haps.maps.arcgis.com",
+  "clientId": "GMg3zFye8cjgn4Cc",
+  "title": "MSO AI Explorer",
+  "webMapId": "214a04f8f8e347008f5c25a151cd29db",
+  "heading": "MSO AI Assistant",
+  "description": "Explore sanitized demonstration records using natural language.",
+  "entryMessage": "Ask about offense records, districts, dates or locations. Incident numbers may repeat. Verify AI answers against source data.",
+  "subtitle": "Sanitized demonstration data \u00b7 AI beta \u00b7 Verify results",
+  "prompts": [
+    "How many offense records are in this map?",
+    "What are the five most common offense types?",
+    "Show burglary offenses on the map.",
+    "Summarize offense records by district.",
+    "Zoom to the full extent of the demo data."
+  ]
+}

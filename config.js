@@ -1,8 +1,25 @@
-export const config = {
-  title: 'MSO AI Explorer',
-  portalUrl: 'https://haps.maps.arcgis.com',
-  webMapId: '214a04f8f8e347008f5c25a151cd29db',
-  clientId: 'GMg3zFye8cjgn4Cc',
-  heading: 'MSO AI Assistant',
-  prompts: ['How many offense records are in this map?', 'What are the five most common offense types?', 'Show burglary offenses on the map.', 'Summarize offense records by district.', 'Zoom to the full extent of the demo data.']
-};
+const profiles = new Set(['mso', 'neris-mi']);
+const storageKey = 'arcgis-ai-explorer.oauth-profile';
+let active = 'mso';
+export function rememberProfile(){
+  sessionStorage.setItem(storageKey, active);
+}
+export async function loadConfig(){
+  const url = new URL(location.href);
+  const explicit = url.searchParams.get('app');
+  // Restore the selected profile after an OAuth redirect to the registered root.
+  const callback = url.searchParams.has('code') || url.searchParams.has('state') || url.searchParams.has('error') || /(?:access_token|error)=/.test(url.hash);
+  const pending = sessionStorage.getItem(storageKey);
+  active = explicit || (callback ? pending : null) || 'mso';
+  if(!profiles.has(active)) throw new Error('Unknown viewer profile: '+active);
+  if(callback && !explicit && active !== 'mso'){
+    url.searchParams.set('app',active);
+    history.replaceState(history.state,'',url);
+  }
+  sessionStorage.removeItem(storageKey);
+  const response = await fetch(new URL(`./configs/${active}.json`,import.meta.url),{cache:'no-store'});
+  if(!response.ok) throw new Error('Cannot load viewer configuration: '+active);
+  const config = await response.json();
+  if(!/^[a-f0-9]{32}$/i.test(config.webMapId || '')) throw new Error('Set a valid Web Map item ID in configs/'+active+'.json');
+  return config;
+}
