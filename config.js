@@ -1,4 +1,4 @@
-const profiles = new Set(['mso', 'neris-mi']);
+const profiles = new Set(['mso', 'neris-mi', 'nasfm-mi-v4']);
 const storageKey = 'arcgis-ai-explorer.oauth-profile';
 let active = 'mso';
 export function rememberProfile(){
