@@ -1,6 +1,6 @@
 {
   "portalUrl": "https://haps.maps.arcgis.com",
-  "clientId": "GMg3zFye8cjgn4Cc",
+  "clientId": "sdOv1MzzdnW2LFsa",
   "title": "NASFM NERIS AI Explorer",
   "webMapId": "91ee3820808e4100a33ec48381e5676b",
   "heading": "NERIS AI Assistant",
@@ -12,7 +12,31 @@
     "What are the most common incident categories?",
     "Which areas have the highest concentration of rescue incidents?",
     "Show fire incidents on the map.",
-    "Compare incident counts by month."
+    "Compare incident counts by month.",
+    "Map incidents where first-unit response times exceeded ten minutes, using dispatch records.",
+    "List 10 most recent incidents within 10 miles of Lansing, MI.",
+    "Summarize incidents by Senate District and primary subcategory."
   ],
-  "featureServiceItemId": "7829a1c0b821445cb2bfe09300e2c927"
+  "featureServiceItemId": "7829a1c0b821445cb2bfe09300e2c927",
+  "spatial": {
+    "itemId": "7829a1c0b821445cb2bfe09300e2c927",
+    "layerId": 0,
+    "maxRecords": 10000,
+    "geocoder": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+    "fields": {
+      "id": "incident_id",
+      "accepted": "geocode_accepted",
+      "response": "dispatch_call_to_first_on_scene_sec",
+      "date": "dispatch_call_create",
+      "category": "primary_subcategory"
+    },
+    "boundaries": [
+      {
+        "id": "senate",
+        "url": "https://gisagocss.state.mi.us/arcgis/rest/services/OpenData/michigan_geographic_framework/MapServer/24",
+        "field": "NAME",
+        "vintage": "2021 (verify)"
+      }
+    ]
+  }
 }

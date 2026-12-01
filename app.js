@@ -1,3 +1,4 @@
+import {installSpatial} from './spatial.js';
 import {loadConfig, rememberProfile} from './config.js';
 let config;
 const status = document.querySelector('#status');
@@ -34,10 +35,12 @@ async function start(){
   assistant.setAttribute('description',config.description);
   assistant.setAttribute('entry-message',config.entryMessage);
   assistant.append(document.createElement('arcgis-assistant-navigation-agent'),document.createElement('arcgis-assistant-data-exploration-agent'));
+  let spatialError;
+  if(config.spatial){try{await installSpatial(map,assistant,config.spatial);}catch(e){spatialError=e.message;console.error(e);}}
   side.append(assistant);
   await customElements.whenDefined('arcgis-assistant');
   assistant.suggestedPrompts=config.prompts;
-  status.textContent='Signed in · AI assistant enabled for testing';
+  status.textContent=spatialError?'Native AI enabled · Spatial tools failed: '+spatialError: 'Signed in · AI assistant enabled'+(config.spatial?' · Spatial tools ready':'');
 }
 const wait = async()=>{for(let i=0;i<300;i++){if(globalThis.$arcgis?.import)return;await new Promise(r=>setTimeout(r,100));}throw new Error('ArcGIS CDN did not initialize');};
 wait().then(start).catch(e=>{status.textContent='Initialization failed: '+e.message;console.error(e);});
