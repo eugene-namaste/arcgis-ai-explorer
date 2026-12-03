@@ -1,9 +1,9 @@
 {
-  "portalUrl": "https://haps.maps.arcgis.com",
-  "clientId": "sdOv1MzzdnW2LFsa",
-  "title": "NASFM NERIS AI Explorer",
-  "webMapId": "91ee3820808e4100a33ec48381e5676b",
-  "heading": "NERIS AI Assistant",
+  "portalUrl": "https://nasfm.maps.arcgis.com",
+  "clientId": "",
+  "title": "NASFM NERIS Analytic Explorer",
+  "webMapId": "676caafa880b436880bb5654efaabf56",
+  "heading": "NERIS Analytic Explorer",
   "description": "Explore Michigan fire service incident data using natural language.",
   "entryMessage": "Ask about incident categories, dates, responding departments or locations. Verify AI answers against source data.",
   "subtitle": "Michigan Operational Pilot \u00b7 Development snapshot \u00b7 AI beta",
@@ -17,7 +17,7 @@
     "List 10 most recent incidents within 10 miles of Lansing, MI.",
     "Summarize incidents by Senate District and primary subcategory."
   ],
-  "featureServiceItemId": "7829a1c0b821445cb2bfe09300e2c927",
+  "featureServiceItemId": "7af0c3a094e94636a12a6b24ee545131",
   "spatial": {
     "itemId": "7829a1c0b821445cb2bfe09300e2c927",
     "layerId": 0,
