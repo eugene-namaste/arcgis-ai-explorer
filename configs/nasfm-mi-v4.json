@@ -19,7 +19,7 @@
   ],
   "featureServiceItemId": "7af0c3a094e94636a12a6b24ee545131",
   "spatial": {
-    "itemId": "7829a1c0b821445cb2bfe09300e2c927",
+    "itemId": "7af0c3a094e94636a12a6b24ee545131",
     "layerId": 0,
     "maxRecords": 10000,
     "geocoder": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
